@@ -4,7 +4,6 @@ import com.mikasa.copybuilding.CopyBuildingClient;
 import com.mikasa.copybuilding.scan.ChunkScanJob;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.util.Mth;
 
 /**
  * Top-center progress bar while both points are set (scan or save).
@@ -18,7 +17,7 @@ public final class ScanProgressHud {
 	private ScanProgressHud() {
 	}
 
-	public static void render(GuiGraphicsExtractor graphics, net.minecraft.client.DeltaTracker tickCounter) {
+	public static void render(GuiGraphicsExtractor graphics) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null || mc.level == null || mc.gui.hud.isHidden()) {
 			return;
@@ -31,7 +30,7 @@ public final class ScanProgressHud {
 			return;
 		}
 
-		float ratio = Mth.clamp(job.hudPercent() / 100f, 0f, 1f);
+		float ratio = Math.clamp(job.hudPercent() / 100f, 0f, 1f);
 		int screenX = graphics.guiWidth() / 2;
 		int barLeft = screenX - BAR_WIDTH / 2;
 		int barTop = TOP;

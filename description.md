@@ -26,8 +26,8 @@ Designed for **your own** worlds and servers — for example when you need to re
 
 | | |
 |---|---|
-| Minecraft | **26.3** |
-| Loader | Fabric **≥ 0.19.3** |
+| Minecraft | **26.4** |
+| Loader | Fabric **≥ 0.20.1** |
 | API | Fabric API |
 | Java | **25+** |
 | Side | **Client only** |
@@ -38,8 +38,8 @@ Server install is **not** required for this mod.
 
 ## Quick start
 
-1. Look at a block → `/copybuilding setpointA`
-2. Opposite corner → `/copybuilding setpointB` (reading starts when both are set)
+1. Stand at one corner → `/copybuilding setpointA`
+2. Stand at the opposite corner → `/copybuilding setpointB` (reading starts when both are set)
 3. Open menu → `/copybuilding openmenu`
 4. Adjust Y / filters if needed → **Update**
 5. Walk so needed chunks load (follow the waypoint if shown)

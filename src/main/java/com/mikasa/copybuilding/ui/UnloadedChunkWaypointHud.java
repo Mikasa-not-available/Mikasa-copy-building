@@ -4,7 +4,6 @@ import com.mikasa.copybuilding.CopyBuildingClient;
 import com.mikasa.copybuilding.scan.ChunkScanJob;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -22,7 +21,7 @@ public final class UnloadedChunkWaypointHud {
 	private UnloadedChunkWaypointHud() {
 	}
 
-	public static void render(GuiGraphicsExtractor graphics, net.minecraft.client.DeltaTracker tickCounter) {
+	public static void render(GuiGraphicsExtractor graphics) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null || mc.level == null || mc.gui.hud.isHidden()) {
 			return;
@@ -54,8 +53,8 @@ public final class UnloadedChunkWaypointHud {
 		int sx = Math.round(screen.x());
 		int sy = Math.round(screen.y());
 		int margin = 18;
-		sx = Mth.clamp(sx, margin, graphics.guiWidth() - margin);
-		sy = Mth.clamp(sy, margin + 40, graphics.guiHeight() - margin);
+		sx = Math.clamp(sx, margin, graphics.guiWidth() - margin);
+		sy = Math.clamp(sy, margin + 40, graphics.guiHeight() - margin);
 
 		drawMarker(graphics, sx, sy);
 

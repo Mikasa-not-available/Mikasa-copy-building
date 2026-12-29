@@ -15,7 +15,6 @@ import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -242,13 +241,13 @@ public final class CopyBuildingScreen extends Screen {
 	}
 
 	private void applyScroll() {
-		scrollOffset = Mth.clamp(scrollOffset, 0, maxScroll());
+		scrollOffset = Math.clamp(scrollOffset, 0, maxScroll());
 		for (int i = 0; i < scrollWidgets.size(); i++) {
 			AbstractWidget w = scrollWidgets.get(i);
 			int y = scrollBaseY.get(i) - scrollOffset;
 			w.setY(y);
 			boolean visible = y + w.getHeight() > VIEW_TOP && y < viewBottom;
-			w.visible = visible;
+			w.setVisible(visible);
 			w.active = visible;
 		}
 	}
@@ -392,10 +391,10 @@ public final class CopyBuildingScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		extractTransparentBackground(graphics);
 		refreshPointLabels();
-		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+		super.extractRenderState(graphics);
 
 		SelectionState s = CopyBuildingClient.selection();
 		int footerY = this.height - 28;

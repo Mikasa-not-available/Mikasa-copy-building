@@ -9,10 +9,10 @@ Use it on **your own** worlds/servers when you need to rebuild the same structur
 | **Name** | Copy That Building |
 | **Mod id** | `mikasa-copy-building` |
 | **Author** | Mikasa |
-| **Version** | `fabric-26.3-2.6` |
-| **Jar** | `Mikasa-copy-building-fabric-26.3-2.6.jar` |
-| **Minecraft** | `26.3` |
-| **Fabric Loader** | **≥ 0.19.3** |
+| **Version** | `fabric-26.4-2.7` |
+| **Jar** | `Mikasa-copy-building-fabric-26.4-2.7.jar` |
+| **Minecraft** | `26.4` |
+| **Fabric Loader** | **≥ 0.20.1** |
 | **Fabric API** | required (client commands / HUD) |
 | **Java** | **25+** |
 | **Side** | **Client only** |
@@ -22,7 +22,7 @@ Use it on **your own** worlds/servers when you need to rebuild the same structur
 
 ## What it does
 
-1. You set two corners (**point A** and **point B**) by looking at blocks.
+1. You set two corners (**point A** and **point B**) from the block you are standing on.
 2. The mod builds a box from A/B plus **Y Min / Y Max**.
 3. It walks every **loaded** chunk that intersects that box and stores matching blocks.
 4. You press **Save** (or use a command) to write an export file.
@@ -39,9 +39,9 @@ The mod does **not**:
 
 ## Requirements
 
-- Minecraft **26.3**
-- Fabric Loader **≥ 0.19.3**
-- Fabric API for 26.3 (project ships against `0.160.5+26.3`)
+- Minecraft **26.4**
+- Fabric Loader **≥ 0.20.1**
+- Fabric API for 26.4 (project ships against `0.169.4+26.4`)
 - Java **25+**
 
 Server install is **not** needed for this mod.
@@ -50,14 +50,14 @@ Server install is **not** needed for this mod.
 
 ## Install
 
-1. Install Fabric Loader **0.19.3+** for Minecraft **26.3** on the client.
+1. Install Fabric Loader **0.20.1+** for Minecraft **26.4** on the client.
 2. Put **Fabric API** and this jar into the client `mods` folder.
 3. Launch the game.
 
 Typical jar name:
 
 ```text
-Mikasa-copy-building-fabric-26.3-2.6.jar
+Mikasa-copy-building-fabric-26.4-2.7.jar
 ```
 
 Remove older `Mikasa-copy-building-fabric-26.*-*.jar` files so only one version is loaded.
@@ -66,8 +66,8 @@ Remove older `Mikasa-copy-building-fabric-26.*-*.jar` files so only one version 
 
 ## Quick start
 
-1. Look at a block → `/copybuilding setpointA`
-2. Look at the opposite corner → `/copybuilding setpointB`
+1. Stand at one corner → `/copybuilding setpointA`
+2. Stand at the opposite corner → `/copybuilding setpointB`
 3. Reading starts automatically when both points exist.
 4. Open the menu → `/copybuilding openmenu`
 5. Adjust Y bounds / filters if needed → **Update**
@@ -90,8 +90,8 @@ All names are remappable via `config/Mikasa-copy-building/commands.json`.
 | Action | Default command | Description |
 |--------|-----------------|-------------|
 | Open menu | `/copybuilding openmenu` | Settings UI |
-| Point A | `/copybuilding setpointA` | Sets first corner (looked-at block, else raycast / feet) |
-| Point B | `/copybuilding setpointB` | Sets second corner; with A set, starts / continues reading |
+| Point A | `/copybuilding setpointA` | Sets first corner to the block the player is standing on |
+| Point B | `/copybuilding setpointB` | Sets second corner to the standing block; with A set, starts / continues reading |
 | Status | `/copybuilding status` | Points, size, progress, size estimate, scanning/saving flags |
 | Save | `/copybuilding save <format>` | Queues background export |
 | Cancel | `/copybuilding cancel` | Soft pause of reading — **keeps** capture / progress |
@@ -359,7 +359,7 @@ gradlew.bat build
 Output:
 
 ```text
-build/libs/Mikasa-copy-building-fabric-26.3-2.6.jar
+build/libs/Mikasa-copy-building-fabric-26.4-2.7.jar
 ```
 
 Versioning convention in this project: `fabric-<minecraft>-<mod>` with **+0.1** per change set (example: `2.5` → `2.6`).
@@ -370,7 +370,7 @@ Versioning convention in this project: `fabric-<minecraft>-<mod>` with **+0.1** 
 
 | Problem | What to try |
 |---------|-------------|
-| Commands missing | Fabric Loader 0.19.3+, Fabric API present, client-side jar only |
+| Commands missing | Fabric Loader 0.20.1+, Fabric API present, client-side jar only |
 | Progress stuck | Stand so the next chunk loads; check HUD `N/M %` |
 | Empty / tiny export | Filters too aggressive; disable Exclude air / widen include list |
 | Game stutter on Save | Should be rare (background thread); huge regions still use CPU/disk |

@@ -12,10 +12,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.level.ClipContext;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
-import net.minecraft.world.phys.Vec3;
 
 /**
  * Registers remappable client commands.
@@ -37,7 +33,7 @@ public final class CopyBuildingCommands {
 			}));
 
 			root.then(ClientCommands.literal(names.setpointA()).executes(ctx -> {
-				BlockPos pos = pickBlock(ctx.getSource().getPlayer());
+				BlockPos pos = standingPos(ctx.getSource().getPlayer());
 				CopyBuildingClient.selection().setPointA(pos);
 				ctx.getSource().sendFeedback(Component.literal("Point A set to " + formatPos(pos)));
 				notifySelectionChanged(ctx.getSource());
@@ -45,7 +41,7 @@ public final class CopyBuildingCommands {
 			}));
 
 			root.then(ClientCommands.literal(names.setpointB()).executes(ctx -> {
-				BlockPos pos = pickBlock(ctx.getSource().getPlayer());
+				BlockPos pos = standingPos(ctx.getSource().getPlayer());
 				CopyBuildingClient.selection().setPointB(pos);
 				ctx.getSource().sendFeedback(Component.literal("Point B set to " + formatPos(pos)));
 				notifySelectionChanged(ctx.getSource());
@@ -148,19 +144,7 @@ public final class CopyBuildingCommands {
 				+ " | saving=" + CopyBuildingClient.scanJob().isSaving();
 	}
 
-	private static BlockPos pickBlock(LocalPlayer player) {
-		Minecraft mc = Minecraft.getInstance();
-		HitResult hit = mc.hitResult;
-		if (hit instanceof BlockHitResult blockHit && blockHit.getType() != HitResult.Type.MISS) {
-			return blockHit.getBlockPos();
-		}
-		Vec3 from = player.getEyePosition(1.0f);
-		Vec3 look = player.getViewVector(1.0f);
-		Vec3 to = from.add(look.scale(player.blockInteractionRange()));
-		BlockHitResult ray = player.level().clip(new ClipContext(from, to, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player));
-		if (ray.getType() != HitResult.Type.MISS) {
-			return ray.getBlockPos();
-		}
+	private static BlockPos standingPos(LocalPlayer player) {
 		return player.blockPosition();
 	}
 
